@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小夕的可爱日常</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --pink: #FFB6C1;
+    --light-pink: #FFE4E1;
+    --peach: #FFDAB9;
+    --lavender: #E6E6FA;
+    --rose: #E8787A;
+    --mint: #B2DFDB;
+    --coral: #FF7F7F;
+    --white: #FFFFFF;
+    --text: #5C3D4A;
+    --text-light: #999;
+  }
+
+  body {
+    font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(170deg, #FFF5F5 0%, #FFE8E5 25%, #F5F0FF 55%, #FFF5F5 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ===== Navigation ===== */
+  nav {
+    position: fixed; top: 0; width: 100%;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    z-index: 1000;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,182,193,0.35);
+    box-shadow: 0 1px 16px rgba(255,182,193,0.18);
+    transition: all 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(255,255,255,0.96);
+    box-shadow: 0 2px 24px rgba(255,182,193,0.28);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 32px;
+  }
+  .nav-logo {
+    font-size: 26px; font-weight: 700;
+    background: linear-gradient(135deg, #E8787A, #F0A0A2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 8px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text);
+    font-size: 15px; font-weight: 500;
+    padding: 8px 18px; border-radius: 22px;
+    transition: all 0.28s;
+  }
+  .nav-links a:hover { background: #FFF0F0; color: var(--rose); }
+
+  /* ===== Hero ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 24px 80px;
+    position: relative; z-index: 1;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 15%; left: 50%; transform: translateX(-50%);
+    width: 520px; height: 520px;
+    background: radial-gradient(circle, rgba(255,182,193,0.18) 0%, transparent 70%);
+    border-radius: 50%; z-index: -1;
+  }
+  .hero-avatar {
+    width: 170px; height: 170px;
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 4px 28px rgba(200,150,150,0.35), 0 0 0 8px rgba(255,182,193,0.18);
+    object-fit: cover;
+    margin-bottom: 36px;
+    animation: softBounce 3.4s ease-in-out infinite;
+  }
+  @keyframes softBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .hero h1 {
+    font-size: 52px; font-weight: 700;
+    background: linear-gradient(135deg, #D4686A, #E8989A, #F0B0B2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 14px; letter-spacing: 2px;
+  }
+  .hero .subtitle {
+    font-size: 20px; color: #B0A0A5; font-weight: 300; letter-spacing: 3px;
+  }
+
+  /* ===== Section ===== */
+  section { position: relative; z-index: 1; padding: 88px 24px; }
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-header h2 {
+    font-size: 36px; font-weight: 700; color: var(--rose);
+    margin-bottom: 10px; letter-spacing: 1px;
+  }
+  .section-header .line {
+    display: block; width: 56px; height: 3px;
+    background: linear-gradient(90deg, var(--pink), var(--rose));
+    border-radius: 2px; margin: 14px auto 0;
+  }
+  .section-header p { font-size: 16px; color: var(--text-light); margin-top: 10px; }
+
+  /* ===== Gallery Grid ===== */
+  .gallery { max-width: 1150px; margin: 0 auto; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 26px;
+  }
+  .gallery-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(180,140,140,0.1);
+    transition: all 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    position: relative;
+  }
+  .gallery-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 16px 40px rgba(200,150,150,0.25);
+  }
+  .gallery-card .img-wrap { overflow: hidden; position: relative; }
+  .gallery-card img {
+    width: 100%; height: 300px; object-fit: cover;
+    display: block; transition: transform 0.45s;
+  }
+  .gallery-card:hover img { transform: scale(1.06); }
+  .gallery-card .img-wrap::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 40px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.03));
+  }
+  .gallery-card .card-label {
+    padding: 18px 20px; text-align: center;
+    font-size: 14px; color: #A09095; font-weight: 500;
+    letter-spacing: 1px;
+  }
+  .gallery-card .card-dot {
+    display: inline-block; width: 6px; height: 6px;
+    background: var(--pink); border-radius: 50%;
+    margin-right: 8px; vertical-align: middle;
+  }
+
+  /* ===== Moments ===== */
+  .moments-wrap {
+    max-width: 800px; margin: 0 auto;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(12px);
+    border-radius: 36px; padding: 48px 40px;
+    box-shadow: 0 4px 24px rgba(200,160,160,0.1);
+  }
+  .moment-item {
+    display: flex; gap: 28px; align-items: center;
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(255,182,193,0.2);
+    transition: all 0.3s;
+  }
+  .moment-item:last-child { border-bottom: none; }
+  .moment-item:hover { padding-left: 8px; }
+  .moment-item img {
+    width: 140px; height: 140px;
+    border-radius: 18px; object-fit: cover;
+    flex-shrink: 0;
+    box-shadow: 0 3px 14px rgba(180,140,140,0.18);
+  }
+  .moment-item .text h3 { font-size: 19px; color: var(--rose); margin-bottom: 6px; }
+  .moment-item .text p { color: var(--text-light); font-size: 14px; line-height: 1.7; }
+  .moment-item:nth-child(even) { flex-direction: row-reverse; }
+
+  /* ===== Meme Section ===== */
+  .meme-area {
+    max-width: 500px; margin: 0 auto;
+    background: white;
+    border-radius: 28px; padding: 36px;
+    text-align: center;
+    box-shadow: 0 4px 22px rgba(200,150,150,0.15);
+    transition: transform 0.35s;
+  }
+  .meme-area:hover { transform: translateY(-4px); }
+  .meme-area img {
+    max-width: 100%; border-radius: 14px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .meme-area .caption { font-size: 18px; color: var(--rose); font-weight: 500; }
+  .meme-area .sub { font-size: 13px; color: var(--text-light); margin-top: 6px; }
+
+  /* ===== About ===== */
+  .about-content { max-width: 640px; margin: 0 auto; text-align: center; }
+  .about-content p { font-size: 17px; line-height: 2.2; color: #6A5A60; }
+  .tag-cloud { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .tag {
+    padding: 9px 22px;
+    background: #FFF0F0; color: var(--rose);
+    border-radius: 22px; font-size: 14px; font-weight: 500;
+    border: 1px solid rgba(255,182,193,0.3);
+    transition: all 0.28s;
+    cursor: default;
+  }
+  .tag:hover { background: #FFE0E0; transform: translateY(-2px); }
+
+  /* ===== Footer ===== */
+  footer {
+    text-align: center; padding: 56px 24px;
+    background: rgba(255,255,255,0.5);
+    border-top: 1px solid rgba(255,182,193,0.25);
+    position: relative; z-index: 1;
+  }
+  footer .deco-line {
+    display: block; width: 42px; height: 2px;
+    background: linear-gradient(90deg, var(--pink), white, var(--pink));
+    margin: 0 auto 18px; border-radius: 2px;
+  }
+  footer p { color: #C0B0B5; font-size: 13px; letter-spacing: 1px; }
+  footer .brand { font-size: 17px; color: var(--rose); font-weight: 600; margin-bottom: 6px; }
+
+  /* ===== Lightbox ===== */
+  .lightbox {
+    display: none; position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(20,10,15,0.88);
+    z-index: 2000; align-items: center; justify-content: center;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  .lightbox.active { display: flex; }
+  .lightbox img {
+    max-width: 90vw; max-height: 85vh;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .lightbox-close {
+    position: absolute; top: 26px; right: 42px;
+    width: 46px; height: 46px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 32px; font-weight: 300;
+    cursor: pointer; border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    transition: all 0.3s;
+  }
+  .lightbox-close:hover { background: rgba(255,255,255,0.25); transform: scale(1.1); }
+
+  /* ===== Scroll Top ===== */
+  .scroll-top {
+    position: fixed; bottom: 30px; right: 30px;
+    width: 48px; height: 48px;
+    background: white; color: var(--rose);
+    border: 1px solid rgba(255,182,193,0.4);
+    border-radius: 50%;
+    font-size: 22px; cursor: pointer; z-index: 999;
+    box-shadow: 0 3px 14px rgba(200,150,150,0.2);
+    transition: all 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .scroll-top:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(200,150,150,0.35); }
+
+  /* ===== Responsive - Tablet ===== */
+  @media (max-width: 900px) {
+    .hero h1 { font-size: 38px; }
+    .section-header h2 { font-size: 28px; }
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .gallery-card img { height: 240px; }
+    .gallery-card .card-label { font-size: 13px; padding: 14px 12px; }
+    .moments-wrap { padding: 32px 20px; border-radius: 24px; }
+  }
+
+  /* ===== Responsive - Mobile ===== */
+  @media (max-width: 640px) {
+    body { font-size: 15px; }
+    section { padding: 56px 14px; }
+    .section-header { margin-bottom: 36px; }
+    .section-header h2 { font-size: 24px; }
+
+    /* Nav */
+    nav { padding: 10px 0; }
+    .nav-inner { padding: 0 14px; }
+    .nav-logo { font-size: 18px; }
+    .nav-links a { font-size: 11px; padding: 6px 8px; border-radius: 16px; }
+
+    /* Hero */
+    .hero { min-height: 90vh; padding: 100px 16px 56px; }
+    .hero::before { width: 280px; height: 280px; top: 18%; }
+    .hero-avatar { width: 130px; height: 130px; margin-bottom: 24px; }
+    .hero h1 { font-size: 30px; }
+    .hero .subtitle { font-size: 15px; letter-spacing: 1px; }
+
+    /* Gallery */
+    .gallery { max-width: 100%; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .gallery-card { border-radius: 14px; }
+    .gallery-card img { height: 170px; }
+    .gallery-card .card-label { font-size: 11px; padding: 10px 6px; }
+    .gallery-card .card-dot { width: 4px; height: 4px; margin-right: 4px; }
+    .gallery-card:hover { transform: translateY(-4px); }
+
+    /* Moments */
+    .moments-wrap { padding: 20px 14px; border-radius: 20px; }
+    .moment-item, .moment-item:nth-child(even) { flex-direction: column; gap: 14px; padding: 16px 0; }
+    .moment-item img { width: 100%; height: 190px; border-radius: 14px; }
+    .moment-item .text h3 { font-size: 16px; }
+
+    /* Meme */
+    .meme-area { padding: 24px 16px; border-radius: 20px; }
+    .meme-area .caption { font-size: 16px; }
+
+    /* About */
+    .about-content p { font-size: 14px; line-height: 2; }
+    .tag { padding: 6px 14px; font-size: 12px; border-radius: 16px; }
+
+    /* Lightbox */
+    .lightbox-close { top: 14px; right: 16px; width: 36px; height: 36px; font-size: 24px; }
+    .lightbox img { max-width: 94vw; max-height: 78vh; border-radius: 12px; }
+
+    /* Scroll top */
+    .scroll-top { bottom: 18px; right: 14px; width: 40px; height: 40px; font-size: 18px; }
+
+    /* Footer */
+    footer { padding: 36px 16px; }
+  }
+
+  /* Touch-friendly */
+  @media (hover: none) and (pointer: coarse) {
+    .gallery-card:hover { transform: none; }
+    .gallery-card:active { transform: scale(0.97); }
+    .moment-item:hover { padding-left: 0; }
+    .tag:hover { background: #FFF0F0; transform: none; }
+    .scroll-top:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">Xiao Xi</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#moments">Moments</a></li>
+      <li><a href="#meme">Fun</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <img class="hero-avatar" src="web_photos/photo_267.jpg" alt="avatar" onerror="this.src='web_photos/photo_268.jpg'">
+    <h1>Xiao Xi's Daily</h1>
+    <p class="subtitle">Live brightly &middot; Everything lovely &middot; Record every sparkling day</p>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+  <div class="section-header">
+    <h2>Gallery</h2>
+    <span class="line"></span>
+    <p>Every frame tells a beautiful story</p>
+  </div>
+  <div class="gallery">
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- Moments -->
+<section id="moments" style="background: rgba(255,255,255,0.25);">
+  <div class="section-header">
+    <h2>Life Moments</h2>
+    <span class="line"></span>
+    <p>Little bits of happiness worth remembering</p>
+  </div>
+  <div class="moments-wrap" id="momentsList"></div>
+</section>
+
+<!-- Meme -->
+<section id="meme">
+  <div class="section-header">
+    <h2>Fun Zone</h2>
+    <span class="line"></span>
+    <p>Stay cute, stay happy</p>
+  </div>
+  <div class="meme-area">
+    <img src="web_memes/meme_272.jpg" alt="meme" id="memeImg" onerror="this.parentElement.style.display='none'">
+    <p class="caption">Keep smiling, always joyful!</p>
+    <p class="sub">Happiness is the best makeup</p>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="section-header">
+    <h2>About Xiao Xi</h2>
+    <span class="line"></span>
+    <p>A girl who loves life</p>
+  </div>
+  <div class="about-content">
+    <p>Love life &middot; Love photography &middot; Love everything cute</p>
+    <p>Recording every beautiful moment, being my own sunshine</p>
+    <div class="tag-cloud">
+      <span class="tag">Cute</span>
+      <span class="tag">Photography</span>
+      <span class="tag">Life</span>
+      <span class="tag">Happy</span>
+      <span class="tag">Girl Power</span>
+      <span class="tag">Sparkle</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="deco-line"></span>
+  <p class="brand">Xiao Xi's Daily</p>
+  <p>Made with Love &copy; 2026</p>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">&#8593;</button>
+
+<script>
+// ===== Gallery =====
+const photoIds = [267,268,269,270,271,273,274,275,276,277,279,280,281,282,283,284,
+                  291,292,293,294,295,296,297,298,299,300,301,302];
+const galleryGrid = document.getElementById('galleryGrid');
+const cardLabels = ['Sweet Smile', 'Sunshine Day', 'Little Joy', 'Click Click', 'Sparkling',
+                    'Full of Energy', 'Girl Power', 'Good Times', 'Healing Vibes', 'Happy Planet',
+                    'Heart Flutter', 'Warm & Cozy', 'Little Sun', 'Flowers & Girl', 'Smile Day',
+                    'Sweet Heart', 'Golden Hour', 'Little Beauty', 'Pink Bubble', 'Gentle Time',
+                    'Daily Notes', 'Good Luck', 'Cutie Pie', 'Lucky Charm', 'Honey Mood',
+                    'Bright Day', 'Princess Diary', 'Dreamy'];
+
+photoIds.forEach((id, i) => {
+  const num = String(id).padStart(3, '0');
+  const card = document.createElement('div');
+  card.className = 'gallery-card';
+  card.onclick = () => openLightbox('web_photos/photo_' + num + '.jpg');
+  card.innerHTML =
+    '<div class="img-wrap"><img src="web_photos/photo_' + num + '.jpg" alt="Photo" loading="lazy" onerror="this.parentElement.parentElement.style.display=\'none\'"></div>' +
+    '<div class="card-label"><span class="card-dot"></span>' + (cardLabels[i] || 'Beautiful Moment') + '</div>';
+  galleryGrid.appendChild(card);
+});
+
+// ===== Moments =====
+const moments = [
+  { img: 268, title: 'Morning Light', text: 'A new day begins with a smile. Sunlight falls on the windowsill, and everything feels just right.' },
+  { img: 275, title: 'Afternoon Serenity', text: 'A lazy afternoon — a cup of tea, a good song, enjoying a moment that belongs only to me.' },
+  { img: 281, title: 'Evening Breeze', text: 'As the sun sets and the breeze brushes my face, all the weariness of the day drifts away.' },
+  { img: 293, title: 'Weekend Bliss', text: 'Weekends are for doing what I love — taking photos, strolling around, simple and pure happiness.' },
+];
+const momentsList = document.getElementById('momentsList');
+moments.forEach(function(m) {
+  var num = String(m.img).padStart(3, '0');
+  var div = document.createElement('div');
+  div.className = 'moment-item';
+  div.innerHTML =
+    '<img src="web_photos/photo_' + num + '.jpg" alt="' + m.title + '" loading="lazy">' +
+    '<div class="text"><h3>' + m.title + '</h3><p>' + m.text + '</p></div>';
+  momentsList.appendChild(div);
+});
+
+// ===== Lightbox =====
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) closeLightbox();
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+});
+
+// ===== Nav scroll effect =====
+window.addEventListener('scroll', function() {
+  var nav = document.getElementById('navbar');
+  if (window.scrollY > 80) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// ===== Smooth scroll =====
+document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    var target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
